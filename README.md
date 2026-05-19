@@ -173,10 +173,9 @@ Grâce à ce projet, j'ai appris :
 - catégories
 - dates d'échéance
 - déploiement Linux
-- responsive design amélioré
 
 ---
 
 ## Auteur
 
-Projet réalisé par Emerick Bus dans le cadre d'un apprentissage du développement web avec Flask.
+Projet réalisé par Emerick Bus dans le cadre d'un apprentissage du développement web.
