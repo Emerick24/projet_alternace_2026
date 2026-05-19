@@ -1,0 +1,50 @@
+<!doctype html>
+<html>
+  <head>
+    <title>menu principale</title>
+    <link
+      rel="stylesheet"
+      href="{{url_for('static', filename='CSS/style.css')}}"
+    />
+  </head>
+
+  <body>
+    <header class="header">
+      <h1>Gestionnaire de tâches</h1>
+      <p>Ceci est le gestionnaire de tâches de Emerick : menu principale</p>
+    </header>
+    <main>
+      <section class="card">
+        <h2>Liste des 3 dernière tâches/les plus importante</h2>
+        {%if tasks|length ==0%}
+        <h3>pas de tâche pour l'instant</h3>
+        {%else%} {%for task in tasks[::-1]%}
+        <div class="task">
+          <h3>{{task.titre}}</h3>
+          <p>{{task.description}}</p>
+          {%if task.importance == "élevée"%}
+          <p>
+            importance :
+            <span class="high">{{task.importance}}</span>
+          </p>
+          {%elif task.importance == "moyenne"%}
+          <p>
+            importance :
+            <span class="mid">{{task.importance}}</span>
+          </p>
+          {%elif task.importance == "faible"%}
+          <p>
+            importance :
+            <span class="low">{{task.importance}}</span>
+          </p>
+          {%endif%}
+        </div>
+        {%endfor%} {%endif%}
+      </section>
+      <div class="bouton">
+        <a href="{{url_for('add_task')}}" class="btn_a">ajouter une tâche</a>
+        <a href="{{url_for('tasks')}}" class="btn_a">liste des tâches</a>
+      </div>
+    </main>
+  </body>
+</html>

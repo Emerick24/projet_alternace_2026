@@ -1,0 +1,72 @@
+<!doctype html>
+<html>
+  <head>
+    <title>ajouter une tâche</title>
+    <link
+      rel="stylesheet"
+      href="{{url_for('static', filename='CSS/style.css')}}"
+    />
+  </head>
+
+  <body>
+    <header class="header">
+      <h1>Gestionnaire de tâches</h1>
+      <p>Ceci est le gestionnaire de tâches de Emerick : modifier une tâche</p>
+    </header>
+    <main>
+      <section class="card">
+        <h2>ajouter votre tâche</h2>
+        <form action="{{ url_for('update',id=task.id) }}" method="POST">
+          <div class="task">
+            <label for="task-title">Titre de la tâche : </label>
+            <input
+              name="titre-tâche"
+              type="text"
+              id="task-title"
+              placeholder="inserer un Titre"
+              required
+              value="{{task.titre}}"
+            />
+          </div>
+          <div class="task">
+            <label for="task-descrip">Déscription de la tâche : </label>
+            <textarea
+              name="description"
+              id="task-descrip"
+              placeholder="ajouter une description"
+              rows="4"
+              cols="60"
+            >
+{{task.description}}</textarea
+            >
+          </div>
+          <div class="task">
+            <label for="task-level">importance de la tâche : </label>
+            <select name="importance">
+              <option value="" disabled selected>choisir une importance</option>
+              {% if task.importance=="faible" %}
+              <option value="faible" selected>faible</option>
+              {%else%}
+              <option value="faible">faible</option>
+              {%endif%} {%if task.importance=="moyenne" %}
+              <option value="moyenne" selected>moyenne</option>
+              {%else%}
+              <option value="moyenne">moyenne</option>
+              {%endif%} {%if task.importance=="élevée" %}
+              <option value="élevée" selected>élevée</option>
+              {%else%}
+              <option value="élevée">élevée</option>
+              {%endif%}
+            </select>
+          </div>
+          <div class="bouton">
+            <button type="submit" class="btn">valider</button>
+          </div>
+        </form>
+      </section>
+      <div class="bouton">
+        <a href="{{url_for('tasks')}}" class="btn_a">annuler</a>
+      </div>
+    </main>
+  </body>
+</html>

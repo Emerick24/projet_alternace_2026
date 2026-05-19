@@ -1,0 +1,60 @@
+<!doctype html>
+<html>
+  <head>
+    <title>ajouter une tâche</title>
+    <link
+      rel="stylesheet"
+      href="{{url_for('static', filename='CSS/style.css')}}"
+    />
+  </head>
+
+  <body>
+    <header class="header">
+      <h1>Gestionnaire de tâches</h1>
+      <p>Ceci est le gestionnaire de tâches de Emerick : ajouter une tâche</p>
+    </header>
+    <main>
+      <a href="{{url_for('home')}}" class="btn_a"> retour au menu</a>
+      <section class="card">
+        <h2>ajouter votre tâche</h2>
+        <form action="{{ url_for('add_task') }}" method="POST">
+          <div class="task">
+            <label for="task-title">Titre de la tâche : </label>
+            <input
+              name="titre-tâche"
+              type="text"
+              id="task-title"
+              placeholder="inserer un Titre"
+              required
+            />
+          </div>
+          <div class="task">
+            <label for="task-descrip">Déscription de la tâche : </label>
+            <textarea
+              name="description"
+              id="task-descrip"
+              placeholder="ajouter une description"
+              rows="4"
+              cols="60"
+            ></textarea>
+          </div>
+          <div class="task">
+            <label for="task-level">importance de la tâche : </label>
+            <select name="importance">
+              <option value="" disabled selected>choisir une importance</option>
+              <option value="faible">faible</option>
+              <option value="moyenne">moyenne</option>
+              <option value="élevée">élevée</option>
+            </select>
+          </div>
+          <div class="bouton">
+            <button type="submit" class="btn">ajouter</button>
+          </div>
+        </form>
+      </section>
+      <div class="bouton">
+        <a href="{{url_for('tasks')}}" class="btn_a">annuler</a>
+      </div>
+    </main>
+  </body>
+</html>
